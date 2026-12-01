@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # عيادتي - Clinic Booking (HTML5 / CSS3 / Bootstrap 5 / JS)
 افتح `index.html` بـ Live Server. الحسابات التجريبية في `pages/login.html`.
 ## قواعد الفريق
@@ -10,3 +11,7 @@
 3. doctor-details + booking + Validation
 4. doctor-dashboard
 5. admin-dashboard + Chart.js
+=======
+# Medical-Booking-System
+Medical Appointment Booking Platform
+>>>>>>> e713da643f62768657e316fad72fc67f92078dc2
