@@ -2,7 +2,22 @@
 (function () {
   const r = document.body.dataset.root || "";
   const u = Auth.current();
-  const dash = u ? { admin: "admin-dashboard", doctor: "doctor-dashboard" }[u.role] : null;
+
+  // لينكات حسب دور المستخدم
+  const roleLinks = {
+    admin: [
+      ["admin-dashboard", "لوحة التحكم"],
+      ["admin-bookings", "الحجوزات"],
+      ["admin-doctors", "الدكاترة"],
+      ["admin-specialties", "التخصصات"]
+    ],
+    doctor: [["doctor-dashboard", "لوحة التحكم"]],
+    patient: [["my-appointments", "حجوزاتي"]]
+  };
+  const extra = u ? (roleLinks[u.role] || []) : [["register", "إنشاء حساب"]];
+  const extraHtml = extra.map(([p, t]) =>
+    `<li class="nav-item"><a class="nav-link" href="${r}pages/${p}.html">${t}</a></li>`).join("");
+
   document.getElementById("app-nav").innerHTML = `
   <nav class="navbar navbar-expand-lg bg-body border-bottom sticky-top">
     <div class="container">
@@ -12,16 +27,18 @@
         <ul class="navbar-nav me-auto">
           <li class="nav-item"><a class="nav-link" href="${r}index.html">الرئيسية</a></li>
           <li class="nav-item"><a class="nav-link" href="${r}pages/doctors.html">الدكاترة</a></li>
-          ${dash ? `<li class="nav-item"><a class="nav-link" href="${r}pages/${dash}.html">لوحة التحكم</a></li>` : ""}
+          ${extraHtml}
         </ul>
         <button class="btn btn-outline-secondary btn-sm me-2" onclick="toggleTheme()" aria-label="تغيير الثيم"><i class="bi bi-circle-half"></i></button>
         ${u ? `<span class="me-2 small">${u.name}</span><button class="btn btn-sm btn-brand" id="logout">خروج</button>`
-      : `<a class="btn btn-sm btn-brand" href="${r}pages/login.html">تسجيل الدخول</a>`}
+            : `<a class="btn btn-sm btn-brand" href="${r}pages/login.html">تسجيل الدخول</a>`}
       </div>
     </div>
   </nav>`;
+
   document.getElementById("app-footer").innerHTML =
     `<footer class="border-top py-4 mt-5 text-center text-muted small">© 2026 عيادتي - مشروع تعليمي</footer>`;
+
   const lo = document.getElementById("logout");
   if (lo) lo.onclick = () => { Auth.logout(); location.href = r + "index.html"; };
 })();
