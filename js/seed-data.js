@@ -17,5 +17,9 @@ const SEED = {
     { id: 2, name: "د. أحمد سمير", email: "doctor@clinic.com", password: "doctor123", role: "doctor", doctorId: 1 },
     { id: 3, name: "مريض تجريبي", email: "patient@clinic.com", password: "patient123", role: "patient" }
   ],
-  appointments: []
+  appointments: [
+  { id: 1, doctorId: 1, patientId: 3, patientName: "مريض تجريبي", phone: "01000000001", service: "كشف", date: "2026-12-05", time: "10:00", status: "pending" },
+  { id: 2, doctorId: 2, patientId: 3, patientName: "مريض تجريبي", phone: "01000000001", service: "تنظيف", date: "2026-12-05", time: "14:00", status: "confirmed" },
+  { id: 3, doctorId: 1, patientId: 3, patientName: "مريض تجريبي", phone: "01000000001", service: "متابعة", date: "2026-11-20", time: "11:00", status: "completed" }
+ ]
 };
