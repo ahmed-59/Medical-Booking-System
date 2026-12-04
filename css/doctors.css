@@ -1,1 +1,123 @@
 /* عضو 2 */
+:root {
+  --brand-primary: #1565d8;
+  --brand-dark: #0b2545;
+  --surface-card: #ffffff;
+  --surface-alt: #f4f8ff;
+  --border-soft: #e2e8f0;
+  --text-main: #0f172a;
+}
+
+[data-bs-theme="dark"] {
+  --surface-card: #161f30;
+  --surface-alt: #101726;
+  --border-soft: #263248;
+  --text-main: #f1f5f9;
+}
+
+body {
+  font-family: "Cairo", sans-serif;
+  color: var(--text-main);
+}
+
+.hero-section,
+.page-banner {
+  background: linear-gradient(135deg, rgba(21, 101, 216, 0.08), rgba(11, 37, 69, 0.04));
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.section-alt {
+  background-color: var(--surface-alt);
+}
+
+.hero-search-box,
+.hero-visual,
+.specialty-card,
+.doctor-card,
+.service-card,
+.review-card,
+.filter-sidebar,
+.empty-state {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.specialty-card:hover,
+.doctor-card:hover,
+.service-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand-primary);
+  box-shadow: 0 10px 24px rgba(21, 101, 216, 0.12);
+}
+
+.specialty-card {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(21, 101, 216, 0.12);
+  color: var(--brand-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.doctor-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(21, 101, 216, 0.25);
+  flex-shrink: 0;
+}
+
+.service-badge {
+  background: rgba(21, 101, 216, 0.09);
+  color: var(--brand-primary);
+  font-size: 0.78rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.price-tag {
+  font-weight: 800;
+  color: var(--brand-primary);
+}
+
+.filter-option-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.filter-option-pill:hover {
+  background-color: var(--surface-alt);
+}
+
+@media (max-width: 991.98px) {
+  .doctor-card .card-actions {
+    width: 100%;
+  }
+
+  .doctor-card .card-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .doctor-avatar {
+    width: 56px;
+    height: 56px;
+  }
+}
