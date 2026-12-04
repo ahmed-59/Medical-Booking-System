@@ -1,6 +1,6 @@
 // طبقة التعامل مع LocalStorage - كل الفريق يستخدمها ومحدش يكتب localStorage مباشرة
 
-const DB = {
+ const DB = {
   init() {
     Object.keys(SEED).forEach(k => {
       if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify(SEED[k]));
