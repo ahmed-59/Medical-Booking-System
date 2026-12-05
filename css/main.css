@@ -58,3 +58,47 @@ body {
     outline: 3px solid var(--accent);
     outline-offset: 2px;
 }
+
+/* توحيد ألوان Bootstrap مع لون الموقع */
+.btn-primary {
+    --bs-btn-bg: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand-dark);
+    --bs-btn-hover-border-color: var(--brand-dark);
+    --bs-btn-active-bg: var(--brand-dark);
+    --bs-btn-active-border-color: var(--brand-dark);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-color: #fff;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand);
+    --bs-btn-hover-border-color: var(--brand);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--brand);
+    --bs-btn-active-border-color: var(--brand);
+    --bs-btn-active-color: #fff;
+}
+
+.text-primary {
+    color: var(--brand) !important;
+}
+
+.bg-primary-subtle {
+    background-color: color-mix(in srgb, var(--brand) 14%, transparent) !important;
+}
+
+.form-range::-webkit-slider-thumb {
+    background-color: var(--brand);
+}
+
+.form-range::-moz-range-thumb {
+    background-color: var(--brand);
+}
+
+.min-w-0 {
+    min-width: 0;
+}
