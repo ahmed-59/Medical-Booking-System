@@ -6,17 +6,21 @@ const LABELS = { pending: ["في الانتظار", "warning"], confirmed: ["م�
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // التغييرات المسموحة من كل حالة، وزر كل تغيير
+
 const NEXT_STATUS = {
     pending: ["confirmed", "completed", "cancelled"],
-    confirmed: ["completed", "cancelled"],
-    cancelled: ["confirmed"],
+    confirmed: ["completed", "cancelled", "pending"],
+    cancelled: ["confirmed", "pending"],
     completed: []
 };
+
 const ACTIONS = {
     confirmed: ["تأكيد", "btn-outline-success"],
     completed: ["إكمال", "btn-outline-primary"],
-    cancelled: ["إلغاء", "btn-outline-danger"]
+    cancelled: ["إلغاء", "btn-outline-danger"],
+    pending: ["إرجاع للانتظار", "btn-outline-warning"]
 };
+
 
 const filters = { status: "", doctorId: "", date: "", search: "" };
 
