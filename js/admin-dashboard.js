@@ -75,8 +75,10 @@ function renderDoctorsChart(c) {
         return doctors.filter(function (d) { return Number(d.specialtyId) === Number(s.id); }).length;
     });
 
-    return new Chart(document.getElementById("doctorsBySpecialtyChart").getContext("2d"), {
+    const ctx = document.getElementById("doctorsBySpecialtyChart").getContext("2d");
+    return new Chart(ctx, {
         type: "bar",
+        plugins: [ChartDataLabels],
         data: {
             labels: labels,
             datasets: [{
@@ -84,22 +86,43 @@ function renderDoctorsChart(c) {
                 data: counts,
                 backgroundColor: c.brand,
                 borderRadius: 8,
-                maxBarThickness: 40
+                barThickness: 35
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
+            layout: {
+                padding: { top: 28 }
+            },
+            plugins: {
+                legend: { display: false },
+                datalabels: {
+                    anchor: "end",
+                    align: "top",
+                    color: c.text,
+                    font: { size: 13, weight: "bold" },
+                    formatter: function (value, context) {
+                        if (value === 0) return "";
+                        const allData = context.dataset.data;
+                        let total = 0;
+                        for (let i = 0; i < allData.length; i++) {
+                            total += allData[i];
+                        }
+                        const percent = Math.round((value / total) * 100);
+                        return value + " (" + percent + "%)";
+                    }
+                }
+            },
             scales: {
+                x: {
+                    grid: { display: false },
+                    ticks: { color: c.text }
+                },
                 y: {
                     beginAtZero: true,
-                    ticks: { stepSize: 1, color: c.text },
-                    grid: { color: c.grid }
-                },
-                x: {
-                    ticks: { color: c.text },
-                    grid: { display: false }
+                    grid: { color: c.grid },
+                    ticks: { stepSize: 1, color: c.text }
                 }
             }
         }
@@ -113,8 +136,10 @@ function renderBookingsChart(c) {
         return appointments.filter(function (a) { return a.status === k; }).length;
     });
 
-    return new Chart(document.getElementById("bookingsStatusChart").getContext("2d"), {
+    const ctx = document.getElementById("bookingsStatusChart").getContext("2d");
+    return new Chart(ctx, {
         type: "doughnut",
+        plugins: [ChartDataLabels],
         data: {
             labels: keys.map(function (k) { return STATUS[k].label; }),
             datasets: [{
@@ -128,7 +153,22 @@ function renderBookingsChart(c) {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: { position: "bottom", labels: { color: c.text, font: { size: 14 } } }
+                legend: { position: "bottom", labels: { color: c.text, font: { size: 14 } } },
+                datalabels: {
+                    color: "#ffffff",
+                    font: { size: 13, weight: "bold" },
+                    textAlign: "center",
+                    formatter: function (value, context) {
+                        if (value === 0) return "";
+                        const allData = context.dataset.data;
+                        let total = 0;
+                        for (let i = 0; i < allData.length; i++) {
+                            total += allData[i];
+                        }
+                        const percent = Math.round((value / total) * 100);
+                        return value + "\n" + percent + "%";
+                    }
+                }
             }
         }
     });
@@ -149,11 +189,11 @@ function renderRecentBookings() {
     tbody.innerHTML = recent.map(function (app) {
         const doctor = DB.find("doctors", app.doctorId);
         return "<tr>" +
-            "<td>" + escapeHtml(app.id) + "</td>" +
-            "<td class='fw-semibold'>" + escapeHtml(app.patientName) + "</td>" +
-            "<td>" + escapeHtml(doctor ? doctor.name : "طبيب محذوف") + "</td>" +
-            "<td>" + escapeHtml(app.service) + "</td>" +
-            "<td>" + escapeHtml(app.date) + " <span class='text-muted small'>(" + escapeHtml(app.time) + ")</span></td>" +
+            "<td>" + app.id + "</td>" +
+            "<td class='fw-semibold'>" + app.patientName + "</td>" +
+            "<td>" + (doctor ? doctor.name : "طبيب محذوف") + "</td>" +
+            "<td>" + app.service + "</td>" +
+            "<td>" + app.date + " <span class='text-muted small'>(" + app.time + ")</span></td>" +
             "<td>" + getStatusBadge(app.status) + "</td>" +
             "</tr>";
     }).join("");
