@@ -1,173 +1,357 @@
-Auth.require("patient");// لازم تسجيل دخول قبل الحجز
 
-const doctors = DB.all("doctors");
+Auth.require("patient");
+
+let doctors = DB.all("doctors");
 let appointments = DB.all("appointments");
 
-const chooseDoctor = document.getElementById("select-doctor");
-const chooseService = document.getElementById("select-service");
-const chooseDate = document.getElementById("date-input");
-const chooseTime = document.getElementById("time-select");
-const patientNameInput = document.getElementById("patient-name");
-const patientPhoneInput = document.getElementById("patient-phone");
-const bookingForm = document.getElementById("booking-form");
-const bookingAlert = document.getElementById("booking-alert");
+let chooseDoctor = document.getElementById("select-doctor");
+let chooseService = document.getElementById("select-service");
+let chooseDate = document.getElementById("date-input");
+let chooseTime = document.getElementById("time-select");
+let patientNameInput = document.getElementById("patient-name");
+let patientPhoneInput = document.getElementById("patient-phone");
 
-const today = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
+let bookingForm = document.getElementById("booking-form");
+let bookingAlert = document.getElementById("booking-alert");
+
+let today = new Date().toLocaleDateString("en-CA");
 chooseDate.min = today;
 
-/* ---------- دوال الرسائل ---------- */
-function showMessage(type, html) {
-    const icon = type === "success" ? "bi-check-circle" : "bi-exclamation-triangle";
+
+function showMessage(type, message) {
+    let icon = type === "success"
+        ? "bi-check-circle"
+        : "bi-exclamation-triangle";
+
     bookingAlert.innerHTML = `
-    <div class="alert alert-${type} d-flex align-items-center" role="alert">
-      <i class="bi ${icon} ms-2"></i><div>${html}</div>
-    </div>`;
-    bookingAlert.scrollIntoView({ behavior: "smooth", block: "center" });
+        <div class="alert alert-${type} d-flex align-items-center" role="alert">
+            <i class="bi ${icon} ms-2"></i>
+            <div>${message}</div>
+        </div>
+    `;
+
+    bookingAlert.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
 }
-function setInvalid(el, msg) {
-    el.classList.add("is-invalid");
-    el.nextElementSibling.textContent = msg;
-}
-function clearInvalid(el) { el.classList.remove("is-invalid"); }
-function clearAll() {
+
+
+function clearMessage() {
     bookingAlert.innerHTML = "";
-    bookingForm.querySelectorAll(".is-invalid").forEach(clearInvalid);
-}
-// أي تعديل في خانة يشيل التحمير عنها
-bookingForm.addEventListener("input", e => clearInvalid(e.target));
-bookingForm.addEventListener("change", e => clearInvalid(e.target));
-
-function addOption(select, value, text) {
-    const o = document.createElement("option");
-    o.value = value; o.textContent = text;
-    select.appendChild(o);
 }
 
-/* ---------- اختيار الدكتور ---------- */
-addOption(chooseDoctor, "", "اختر الطبيب");
-doctors.forEach(d => addOption(chooseDoctor, d.id, d.name));
 
-chooseDoctor.onchange = () => {
+function clearInvalid(element) {
+    element.classList.remove("is-invalid");
+}
+
+
+function setInvalid(element, message) {
+    element.classList.add("is-invalid");
+
+    if (element.nextElementSibling) {
+        element.nextElementSibling.textContent = message;
+    }
+}
+
+
+bookingForm.addEventListener("input", function (e) {
+    clearInvalid(e.target);
+});
+
+bookingForm.addEventListener("change", function (e) {
+    clearInvalid(e.target);
+});
+
+
+let defaultDoctor = document.createElement("option");
+defaultDoctor.value = "";
+defaultDoctor.textContent = "اختر الطبيب";
+chooseDoctor.appendChild(defaultDoctor);
+
+
+for (const doctor of doctors) {
+    let doctorOption = document.createElement("option");
+
+    doctorOption.value = doctor.id;
+    doctorOption.textContent = doctor.name;
+
+    chooseDoctor.appendChild(doctorOption);
+}
+
+
+chooseDoctor.onchange = function () {
     chooseService.innerHTML = "";
     chooseTime.innerHTML = "";
     chooseDate.value = "";
-    addOption(chooseService, "", "اختر الخدمة");
 
-    const doc = doctors.find(d => d.id == chooseDoctor.value);
-    if (!doc) { chooseDate.min = today; chooseDate.removeAttribute("max"); return; }
-    doc.services.forEach(s => addOption(chooseService, s, s));
+    let defaultService = document.createElement("option");
+    defaultService.value = "";
+    defaultService.textContent = "اختر الخدمة";
 
-    // الـ Picker يقتصر على أيام الدكتور المتاحة
-    const dates = doc.schedule.map(d => d.date).filter(d => d >= today).sort();
-    chooseDate.min = dates[0] || today;
-    if (dates.length) chooseDate.max = dates[dates.length - 1];
+    chooseService.appendChild(defaultService);
+
+    let selectedDoctor = doctors.find(function (doctor) {
+        return doctor.id == chooseDoctor.value;
+    });
+
+    if (!selectedDoctor) {
+        chooseDate.min = today;
+        chooseDate.removeAttribute("max");
+        return;
+    }
+
+    for (const service of selectedDoctor.services) {
+        let serviceOption = document.createElement("option");
+
+        serviceOption.value = service;
+        serviceOption.textContent = service;
+
+        chooseService.appendChild(serviceOption);
+    }
+
+    let availableDates = [];
+
+    for (const day of selectedDoctor.schedule) {
+        if (day.date >= today) {
+            availableDates.push(day.date);
+        }
+    }
+
+    availableDates.sort();
+
+    chooseDate.min = availableDates[0] || today;
+
+    if (availableDates.length > 0) {
+        chooseDate.max = availableDates[availableDates.length - 1];
+    } else {
+        chooseDate.removeAttribute("max");
+    }
 };
 
-chooseService.onchange = () => {
+
+chooseService.onchange = function () {
     chooseDate.value = "";
     chooseTime.innerHTML = "";
 };
 
-/* ---------- اختيار التاريخ والمواعيد ---------- */
-chooseDate.onchange = () => {
-    appointments = DB.all("appointments"); // أحدث بيانات
+
+chooseDate.onchange = function () {
+    appointments = DB.all("appointments");
+
     chooseTime.innerHTML = "";
-    addOption(chooseTime, "", "اختر الموعد");
 
-    const doc = doctors.find(d => d.id == chooseDoctor.value);
-    if (!doc) { setInvalid(chooseDoctor, "اختر الطبيب أولاً"); chooseDate.value = ""; return; }
-    if (!chooseService.value) { setInvalid(chooseService, "اختر الخدمة أولاً"); chooseDate.value = ""; return; }
+    let defaultTime = document.createElement("option");
+    defaultTime.value = "";
+    defaultTime.textContent = "اختر الموعد";
 
-    if (chooseDate.value < today) {
-        setInvalid(chooseDate, "ما ينفعش تحجز في تاريخ فات");
+    chooseTime.appendChild(defaultTime);
+
+    let selectedDoctor = doctors.find(function (doctor) {
+        return doctor.id == chooseDoctor.value;
+    });
+
+    if (!selectedDoctor) {
+        setInvalid(chooseDoctor, "اختر الطبيب أولاً");
+        chooseDate.value = "";
         return;
     }
 
-    const day = doc.schedule.find(d => d.date === chooseDate.value);
-    if (!day) { setInvalid(chooseDate, "لا توجد مواعيد متاحة في هذا التاريخ"); return; }
+    if (!chooseService.value) {
+        setInvalid(chooseService, "اختر الخدمة أولاً");
+        chooseDate.value = "";
+        return;
+    }
 
-    const nowTime = new Date().toTimeString().slice(0, 5); // HH:mm
-    [...day.times].sort().forEach(time => {
-        if (chooseDate.value === today && time <= nowTime) return; // ساعة فاتت
-        const booked = appointments.some(a =>
-            a.doctorId === doc.id && a.date === chooseDate.value && a.time === time &&
-            ["pending", "confirmed"].includes(a.status));
-        if (!booked) addOption(chooseTime, time, time);
+    if (chooseDate.value < today) {
+        setInvalid(chooseDate, "لا يمكن الحجز في تاريخ سابق");
+        return;
+    }
+
+    let selectedDay = selectedDoctor.schedule.find(function (day) {
+        return day.date === chooseDate.value;
     });
+
+    if (!selectedDay) {
+        setInvalid(chooseDate, "لا توجد مواعيد متاحة في هذا التاريخ");
+        return;
+    }
+
+    let nowTime = new Date().toTimeString().slice(0, 5);
+
+    let availableTimes = [...selectedDay.times].sort();
+
+    for (const time of availableTimes) {
+
+        if (chooseDate.value === today && time <= nowTime) {
+            continue;
+        }
+
+        let isBooked = appointments.some(function (appointment) {
+            return (
+                appointment.doctorId === selectedDoctor.id &&
+                appointment.date === chooseDate.value &&
+                appointment.time === time &&
+                (
+                    appointment.status === "pending" ||
+                    appointment.status === "confirmed"
+                )
+            );
+        });
+
+        if (!isBooked) {
+            let timeOption = document.createElement("option");
+
+            timeOption.value = time;
+            timeOption.textContent = time;
+
+            chooseTime.appendChild(timeOption);
+        }
+    }
 
     if (chooseTime.options.length === 1) {
         setInvalid(chooseDate, "كل المواعيد في هذا اليوم محجوزة، اختر يوماً آخر");
     }
 };
 
-/* ---------- إرسال الحجز ---------- */
-bookingForm.onsubmit = e => {
+
+bookingForm.onsubmit = function (e) {
     e.preventDefault();
-    clearAll();
 
-    const docId = Number(chooseDoctor.value);
-    const service = chooseService.value;
-    const date = chooseDate.value;
-    const time = chooseTime.value;
-    const name = patientNameInput.value.trim();
-    const phone = patientPhoneInput.value.trim();
+    clearMessage();
 
-    // 1) فحص كل خانة وتحمير الغلط
-    if (!docId) setInvalid(chooseDoctor, "اختر الطبيب");
-    if (!service) setInvalid(chooseService, "اختر الخدمة");
-    if (!date) setInvalid(chooseDate, "اختر التاريخ");
-    else if (date < today) setInvalid(chooseDate, "ما ينفعش تحجز في تاريخ فات");
-    if (!time) setInvalid(chooseTime, "اختر الموعد");
-    if (name.length < 3) setInvalid(patientNameInput, "اكتب الاسم (3 حروف على الأقل)");
-    if (!phone) setInvalid(patientPhoneInput, "اكتب رقم الهاتف");
-    else if (!/^01[0125][0-9]{8}$/.test(phone)) setInvalid(patientPhoneInput, "رقم الهاتف غير صحيح (مثال: 01012345678)");
+    let invalidInputs = bookingForm.querySelectorAll(".is-invalid");
 
-    const firstBad = bookingForm.querySelector(".is-invalid");
-    if (firstBad) {
-        showMessage("danger", "من فضلك صحّح الخانات المحددة بالأحمر.");
-        firstBad.focus();
+    for (const input of invalidInputs) {
+        clearInvalid(input);
+    }
+
+    let doctorId = Number(chooseDoctor.value);
+    let service = chooseService.value;
+    let date = chooseDate.value;
+    let time = chooseTime.value;
+    let patientName = patientNameInput.value.trim();
+    let patientPhone = patientPhoneInput.value.trim();
+
+    if (!doctorId) {
+        setInvalid(chooseDoctor, "اختر الطبيب");
+    }
+
+    if (!service) {
+        setInvalid(chooseService, "اختر الخدمة");
+    }
+
+    if (!date) {
+        setInvalid(chooseDate, "اختر التاريخ");
+    } else if (date < today) {
+        setInvalid(chooseDate, "لا يمكن الحجز في تاريخ سابق");
+    }
+
+    if (!time) {
+        setInvalid(chooseTime, "اختر الموعد");
+    }
+
+    if (patientName.length < 3) {
+        setInvalid(patientNameInput, "اكتب الاسم بشكل صحيح");
+    }
+
+    if (!patientPhone) {
+        setInvalid(patientPhoneInput, "اكتب رقم الهاتف");
+    } else if (!/^01[0125][0-9]{8}$/.test(patientPhone)) {
+        setInvalid(patientPhoneInput, "رقم الهاتف غير صحيح");
+    }
+
+    let firstInvalid = bookingForm.querySelector(".is-invalid");
+
+    if (firstInvalid) {
+        showMessage("danger", "من فضلك راجع البيانات المطلوبة.");
+
+        firstInvalid.focus();
         return;
     }
 
-    // 2) فحص البيانات نفسها
-    const doc = DB.find("doctors", docId);
-    if (!doc) return showMessage("danger", "الطبيب غير موجود.");
-    if (!doc.services.includes(service)) return showMessage("danger", "الخدمة المختارة غير متاحة لهذا الطبيب.");
-    const day = doc.schedule.find(d => d.date === date);
-    if (!day) return showMessage("danger", "التاريخ المختار غير متاح.");
-    if (!day.times.includes(time)) return showMessage("danger", "الوقت المختار غير متاح.");
+    let selectedDoctor = DB.find("doctors", doctorId);
 
-    // 3) منع حجز موعد محجوز
-    const taken = DB.all("appointments").some(a =>
-        a.doctorId === docId && a.date === date && a.time === time &&
-        ["pending", "confirmed"].includes(a.status));
-    if (taken) {
-        chooseDate.dispatchEvent(new Event("change")); // تحديث قايمة المواعيد
-        return showMessage("warning", "هذا الموعد محجوز بالفعل، من فضلك اختر وقتاً آخر.");
+    if (!selectedDoctor) {
+        showMessage("danger", "الطبيب غير موجود.");
+        return;
     }
 
-    // 4) الحفظ
-    const user = Auth.current();
-    DB.add("appointments", {
-        doctorId: docId,
+    if (!selectedDoctor.services.includes(service)) {
+        showMessage("danger", "الخدمة غير متاحة لهذا الطبيب.");
+        return;
+    }
+
+    let selectedDay = selectedDoctor.schedule.find(function (day) {
+        return day.date === date;
+    });
+
+    if (!selectedDay) {
+        showMessage("danger", "التاريخ المختار غير متاح.");
+        return;
+    }
+
+    if (!selectedDay.times.includes(time)) {
+        showMessage("danger", "الوقت المختار غير متاح.");
+        return;
+    }
+
+    appointments = DB.all("appointments");
+
+    let isBooked = appointments.some(function (appointment) {
+        return (
+            appointment.doctorId === doctorId &&
+            appointment.date === date &&
+            appointment.time === time &&
+            (
+                appointment.status === "pending" ||
+                appointment.status === "confirmed"
+            )
+        );
+    });
+
+    if (isBooked) {
+        chooseDate.dispatchEvent(new Event("change"));
+
+        showMessage("warning", "هذا الموعد محجوز بالفعل، اختر موعداً آخر.");
+        return;
+    }
+
+    let user = Auth.current();
+
+    let newAppointment = {
+        doctorId: doctorId,
         patientId: user.id,
-        patientName: name,
-        phone: phone,
+        patientName: patientName,
+        phone: patientPhone,
         service: service,
         date: date,
         time: time,
         status: "pending"
-    });
+    };
 
-    showMessage("success", `تم إرسال طلب الحجز بنجاح. <a href="my-appointments.html" class="alert-link">عرض حجوزاتي</a>`);
+    DB.add("appointments", newAppointment);
+
+    showMessage(
+        "success",
+        `تم إرسال طلب الحجز بنجاح. <a href="my-appointments.html" class="alert-link">عرض حجوزاتي</a>`
+    );
+
     bookingForm.reset();
+
     chooseService.innerHTML = "";
     chooseTime.innerHTML = "";
 };
 
-/* ---------- اختيار الدكتور من اللينك: booking.html?doctorId=1 ---------- */
-const preId = new URLSearchParams(location.search).get("doctorId");
-if (preId && DB.find("doctors", preId)) {
-    chooseDoctor.value = preId;
-    chooseDoctor.onchange();
+
+let preDoctorId = new URLSearchParams(window.location.search).get("doctorId");
+
+if (preDoctorId) {
+    let doctorExists = DB.find("doctors", preDoctorId);
+
+    if (doctorExists) {
+        chooseDoctor.value = preDoctorId;
+        chooseDoctor.onchange();
+    }
 }
