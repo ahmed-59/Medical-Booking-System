@@ -26,10 +26,10 @@ const SEED = {
     { id: 4, name: "أطفال", icon: "bi-balloon" }
   ],
   doctors: [
-    { id: 1, name: "د. أحمد سمير", specialtyId: 1, price: 400, bio: "استشاري قلب بخبرة 15 سنة.", services: ["كشف", "رسم قلب", "متابعة"], image: "../images/doc_two.jpg", schedule: makeSchedule(["10:00", "11:00", "12:00", "13:00"]) },
-    { id: 2, name: "د. منى حسن", specialtyId: 2, price: 300, bio: "تجميل وزراعة الأسنان.", services: ["كشف", "تنظيف", "حشو"], image: "../images/doc_one.jpg", schedule: makeSchedule(["14:00", "15:00", "16:00", "17:00"]) },
-    { id: 3, name: "د. كريم عادل", specialtyId: 3, price: 250, bio: "أمراض جلدية وليزر.", services: ["كشف", "جلسة ليزر"], image: "../images/doc_four.jpg", schedule: makeSchedule(["12:00", "13:00", "18:00", "19:00"]) },
-    { id: 4, name: "د. هالة فؤاد", specialtyId: 4, price: 200, bio: "طب الأطفال وحديثي الولادة.", services: ["كشف", "تطعيمات"], image: "../images/doc_three.jpg", schedule: makeSchedule(["09:00", "10:00", "11:00", "16:00"]) }
+    { id: 1, name: "د. أحمد سمير", specialtyId: 1, price: 400, bio: "استشاري قلب بخبرة 15 سنة.", services: ["كشف", "رسم قلب", "متابعة"], image: "../images/doc-two.webp", schedule: makeSchedule(["10:00", "11:00", "12:00", "13:00"]) },
+    { id: 2, name: "د. منى حسن", specialtyId: 2, price: 300, bio: "تجميل وزراعة الأسنان.", services: ["كشف", "تنظيف", "حشو"], image: "../images/doc-four.webp", schedule: makeSchedule(["14:00", "15:00", "16:00", "17:00"]) },
+    { id: 3, name: "د. كريم عادل", specialtyId: 3, price: 250, bio: "أمراض جلدية وليزر.", services: ["كشف", "جلسة ليزر"], image: "../images/doc-two.webp", schedule: makeSchedule(["12:00", "13:00", "18:00", "19:00"]) },
+    { id: 4, name: "د. هالة فؤاد", specialtyId: 4, price: 200, bio: "طب الأطفال وحديثي الولادة.", services: ["كشف", "تطعيمات"], image: "../images/doc-three.webp", schedule: makeSchedule(["09:00", "10:00", "11:00", "16:00"]) }
   ],
   users: [
     { id: 1, name: "المدير", email: "admin@clinic.com", password: "admin123", role: "admin" },
