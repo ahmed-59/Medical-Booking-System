@@ -3,13 +3,16 @@
   const r = document.body.dataset.root || "";
   const u = Auth.current();
 
+  // تنضيف الاسم (مستقلة، مش معتمدة على storage.js)
+  const clean = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
   // لينكات حسب دور المستخدم
   const roleLinks = {
     admin: [
       ["admin-dashboard", "لوحة التحكم"],
-      ["admin-bookings", "الحجوزات"],
-      ["admin-doctors", "الدكاترة"],
-      ["admin-specialties", "التخصصات"]
+      ["admin-bookings", "إدارة الحجوزات"],
+      ["admin-doctors", "إدارة الدكاترة"],
+      ["admin-specialties", "إدارة التخصصات"]
     ],
     doctor: [["doctor-dashboard", "لوحة التحكم"]],
     patient: [["my-appointments", "حجوزاتي"]]
@@ -17,6 +20,9 @@
   const extra = u ? (roleLinks[u.role] || []) : [["register", "إنشاء حساب"]];
   const extraHtml = extra.map(([p, t]) =>
     `<li class="nav-item"><a class="nav-link" href="${r}pages/${p}.html">${t}</a></li>`).join("");
+
+  // الأدمن عنده "إدارة الدكاترة"، فمش محتاج رابط الدكاترة العام
+  const showPublicDoctors = !(u && u.role === "admin");
 
   document.getElementById("app-nav").innerHTML = `
   <nav class="navbar navbar-expand-lg bg-body border-bottom sticky-top">
@@ -26,11 +32,11 @@
       <div class="collapse navbar-collapse" id="nav">
         <ul class="navbar-nav me-auto">
           <li class="nav-item"><a class="nav-link" href="${r}index.html">الرئيسية</a></li>
-          <li class="nav-item"><a class="nav-link" href="${r}pages/doctors.html">الدكاترة</a></li>
+          ${showPublicDoctors ? `<li class="nav-item"><a class="nav-link" href="${r}pages/doctors.html">الدكاترة</a></li>` : ""}
           ${extraHtml}
         </ul>
         <button class="btn btn-outline-secondary btn-sm me-2" onclick="toggleTheme()" aria-label="تغيير الثيم"><i class="bi bi-circle-half"></i></button>
-        ${u ? `<span class="me-2 small">${u.name}</span><button class="btn btn-sm btn-brand" id="logout">خروج</button>`
+        ${u ? `<span class="me-2 small">${clean(u.name)}</span><button class="btn btn-sm btn-brand" id="logout">خروج</button>`
             : `<a class="btn btn-sm btn-brand" href="${r}pages/login.html">تسجيل الدخول</a>`}
       </div>
     </div>
