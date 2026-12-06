@@ -1,1 +1,39 @@
 /* عضو 3 */
+/* تفاصيل الدكتور */
+.details-avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(14, 124, 123, 0.25);
+}
+
+.slot-chip {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: rgba(14, 124, 123, 0.1);
+  color: var(--brand);
+  border: 1px solid rgba(14, 124, 123, 0.25);
+}
+
+.day-row + .day-row {
+  border-top: 1px solid var(--border-soft);
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+}
+
+.other-doc {
+  text-decoration: none;
+  color: inherit;
+  border-radius: 12px;
+  padding: 0.5rem;
+}
+.other-doc:hover { background-color: var(--surface-alt); }
+.other-doc img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+
+@media (max-width: 575.98px) {
+  .details-avatar { width: 100px; height: 100px; }
+}
