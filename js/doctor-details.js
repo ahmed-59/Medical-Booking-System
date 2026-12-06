@@ -10,7 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let appointments = DB.all("appointments");
 
     let doctor = doctors.find(doc => doc.id === Number(doctorId));
-
     if (!doctor) {
         doctorContent.classList.add("d-none");
         doctorAlert.className = "alert alert-danger";
