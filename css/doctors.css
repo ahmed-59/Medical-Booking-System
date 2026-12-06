@@ -45,7 +45,8 @@ body {
 
 .specialty-card:hover,
 .doctor-card:hover,
-.service-card:hover {
+.service-card:hover,
+.review-card:hover {
   transform: translateY(-3px);
   border-color: var(--brand-primary);
   box-shadow: 0 10px 24px rgba(21, 101, 216, 0.12);
@@ -54,7 +55,6 @@ body {
 .specialty-card {
   text-decoration: none;
   color: inherit;
-  display: block;
 }
 
 .icon-box {

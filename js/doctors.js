@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const specialties = DB.all("specialties");
-  const doctors = DB.all("doctors");
+  const specialties = DB.all("specialties") || [];
+  const doctors = DB.all("doctors") || [];
 
   const pageTitle = document.getElementById("pageTitle");
   const pageSub = document.getElementById("pageSub");
@@ -146,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let filtered = doctors
       .map((doc, index) => ({ doc, index }))
       .filter(({ doc }) => {
-        const matchesName = doc.name.toLowerCase().includes(searchText);
+        const matchesName = String(doc.name || "").toLowerCase().includes(searchText);
         const matchesSpecialty = !selectedSpecialty || Number(doc.specialtyId) === Number(selectedSpecialty);
         const matchesPrice = Number(doc.price) <= maxPrice;
         return matchesName && matchesSpecialty && matchesPrice;
@@ -157,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (sortBy === "price-desc") {
       filtered.sort((a, b) => Number(b.doc.price) - Number(a.doc.price));
     } else if (sortBy === "name-asc") {
-      filtered.sort((a, b) => a.doc.name.localeCompare(b.doc.name, "ar"));
+      filtered.sort((a, b) => String(a.doc.name).localeCompare(String(b.doc.name), "ar"));
     }
 
     resultsSummary.textContent = filtered.length
@@ -208,3 +208,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderDoctors();
 });
+
