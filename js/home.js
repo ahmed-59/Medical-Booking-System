@@ -9,7 +9,7 @@ document.getElementById("docs").innerHTML = DB.all("doctors")
   .map(
     (d) =>
       `<div class="col-md-6 col-lg-3"><div class="card h-100"><div class="card-body">
-    <div class="doc-avatar mb-3">${d.name.charAt(3)}</div><h3 class="h6">${d.name}</h3>
+    <img  class="rounded-circle mx-auto d-block mb-3"  style="width: 120px; height: 120px; object-fit: contain;" src="${d.image}" ></img><h3 class="h6">${d.name}</h3>
     <p class="small text-muted">${d.bio}</p><a href="pages/doctor-details.html?id=${d.id}" class="btn btn-sm btn-brand">التفاصيل</a>
   </div></div></div>`,
   )
