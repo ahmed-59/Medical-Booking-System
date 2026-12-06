@@ -2,11 +2,13 @@
 // صفحة إدارة الحجوزات: كل الحجوزات + فلترة + تغيير الحالة
 // الحالات: pending / confirmed / cancelled / completed
 
-const LABELS = { pending: ["في الانتظار", "warning"], confirmed: ["مؤكد", "success"], cancelled: ["ملغي", "secondary"], completed: ["تم", "primary"] };
+const LABELS = { pending: ["في الانتظار", "warning"], confirmed: ["مؤكد", "success"], cancelled: ["ملغي", "secondary"], completed: ["مكتمل", "primary"] };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-// التغييرات المسموحة من كل حالة، وزر كل تغيير
+// الحالات اللي بتحجز الموعد فعلًا
+const ACTIVE = ["pending", "confirmed"];
 
+// التغييرات المسموحة من كل حالة، وزر كل تغيير
 const NEXT_STATUS = {
     pending: ["confirmed", "completed", "cancelled"],
     confirmed: ["completed", "cancelled", "pending"],
@@ -21,8 +23,9 @@ const ACTIONS = {
     pending: ["إرجاع للانتظار", "btn-outline-warning"]
 };
 
-
 const filters = { status: "", doctorId: "", date: "", search: "" };
+const confirmModal = new bootstrap.Modal(document.getElementById("confirmModal"));
+let pendingChange = null; // التغيير اللي مستني تأكيد
 
 function doctorName(id) {
     const d = DB.find("doctors", id);
@@ -150,12 +153,29 @@ function feedback(type, html) {
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="إغلاق"></button></div>`;
 }
 
-function setStatus(id, status) {
+function setStatus(id, status, confirmed) {
     const a = DB.all("appointments").find(x => String(x.id) === String(id));
     if (!a) return;
 
-    if (status === "cancelled" &&
-        !confirm(`متأكد إنك عايز تلغي حجز ${a.patientName}؟\n${doctorName(a.doctorId)} — ${a.date} الساعة ${a.time}`)) return;
+    // منع الحجز المزدوج: رجوع حجز ملغي/مكتمل لحالة نشطة والموعد اتحجز لمريض تاني
+    if (ACTIVE.includes(status) && !ACTIVE.includes(a.status)) {
+        const clash = DB.all("appointments").find(x =>
+            x.id !== a.id && x.doctorId === a.doctorId &&
+            x.date === a.date && x.time === a.time && ACTIVE.includes(x.status));
+        if (clash) {
+            feedback("danger", `الموعد ده اتحجز لمريض تاني (${esc(clash.patientName)}). لازم تلغي الحجز التاني الأول.`);
+            return;
+        }
+    }
+
+    // الإلغاء يمر على نافذة تأكيد بدل confirm()
+    if (status === "cancelled" && !confirmed) {
+        pendingChange = { id: a.id, status };
+        document.getElementById("confirmBody").textContent =
+            `هل تريد إلغاء حجز ${a.patientName}؟ (${doctorName(a.doctorId)} — ${a.date} الساعة ${a.time})`;
+        confirmModal.show();
+        return;
+    }
 
     DB.update("appointments", a.id, { status });
 
@@ -169,6 +189,14 @@ function setStatus(id, status) {
     }
     feedback("success", `تم تحديث حالة حجز ${esc(a.patientName)} إلى «${LABELS[status][0]}».`);
 }
+
+document.getElementById("confirmYes").addEventListener("click", () => {
+    if (!pendingChange) return;
+    const { id, status } = pendingChange;
+    pendingChange = null;
+    confirmModal.hide();
+    setStatus(id, status, true);
+});
 
 function readFilters() {
     filters.status = document.getElementById("filterStatus").value;
