@@ -1,6 +1,6 @@
 // طبقة التعامل مع LocalStorage - كل الفريق يستخدمها ومحدش يكتب localStorage مباشرة
 
-const DB = {
+ const DB = {
   init() {
     Object.keys(SEED).forEach(k => {
       if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify(SEED[k]));
@@ -36,9 +36,16 @@ const Auth = {
 
   // استخدمها أول الصفحات المحمية: Auth.require("admin")
 
-  require(role) {
+    require(role) {
     const u = this.current();
-    if (!u || (role && u.role !== role)) location.href = (document.body.dataset.root || "") + "pages/login.html";
+    const root = document.body.dataset.root || "";
+    if (!u) {
+      console.warn("Auth.require: مفيش جلسة (مش مسجل دخول)");
+      location.href = root + "pages/login.html";
+    } else if (role && u.role !== role) {
+      console.warn(`Auth.require: دورك "${u.role}" والصفحة محتاجة "${role}"`);
+      location.href = root + "pages/login.html";
+    }
   }
 };
 DB.init();
