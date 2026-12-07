@@ -3,41 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n="pageTitle">عيادتي | احجز موعدك الطبي بسهولة</title>
+  <title data-i18n="pageTitle">عيادتي | صحتك أولويتنا</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/doctors.css" />
-  <script src="js/theme.js"></script>
 </head>
 <body data-root="">
-  <header id="app-nav"></header>
+  <header id="navbar-container"></header>
 
-  <div class="container pt-3">
-    <div class="d-flex justify-content-end">
-      <button type="button" id="langToggleBtn" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
-        <i class="bi bi-translate ms-1"></i> <span id="langLabel">English</span>
-      </button>
-    </div>
-  </div>
-
-  <section class="hero-section py-4 py-lg-5">
+  <section class="hero-section pt-4 pb-5">
     <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-semibold" data-i18n="heroBadge">
+          رعاية طبية موثوقة وسريعة
+        </span>
+        <button type="button" id="langToggleBtn" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
+          <i class="bi bi-translate ms-1"></i> <span id="langLabel">English</span>
+        </button>
+      </div>
+
       <div class="row align-items-center g-4">
-        <div class="col-lg-7">
-          <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-3 fw-semibold" data-i18n="heroBadge">
-            رعاية طبية موثوقة وسريعة
-          </span>
-          <h1 class="display-6 fw-bold mb-3" data-i18n="heroTitle">احجز موعدك مع أفضل الأطباء بكل سهولة</h1>
-          <p class="text-muted mb-4" data-i18n="heroSubtitle">
-            ابحث بالاسم أو اختر التخصص المناسب وقارن أسعار الكشف واحجز موعدك مباشرة.
+        <div class="col-lg-6">
+          <h1 class="display-5 fw-bold mb-3" data-i18n="heroTitle">صحتك هي أولويتنا</h1>
+          <p class="text-muted fs-6 mb-4" data-i18n="heroSubtitle">
+            احجز موعدك الطبي بسهولة واحصل على أفضل رعاية طبية مع نخبة من الأطباء المتخصصين.
           </p>
 
-          <form id="heroSearchForm" class="hero-search-box p-3 rounded-4">
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="pages/booking.html" class="btn btn-primary btn-lg rounded-3 px-4 fw-semibold">
+              <i class="bi bi-calendar2-check ms-1"></i> <span data-i18n="bookHeroBtn">احجز موعد</span>
+            </a>
+            <a href="#servicesSection" class="btn btn-light border btn-lg rounded-3 px-4 fw-semibold" data-i18n="learnMoreBtn">
+              اعرف المزيد
+            </a>
+          </div>
+
+          <form id="heroSearchForm" class="hero-search-box p-3 rounded-4 shadow-sm">
             <div class="row g-2">
               <div class="col-12 col-md-5">
-                <input type="text" id="heroNameInput" class="form-control" placeholder="اسم الطبيب..." data-i18n-placeholder="doctorNamePlaceholder" />
+                <input type="text" id="heroNameInput" class="form-control" placeholder="ابحث باسم الطبيب..." data-i18n-placeholder="doctorNamePlaceholder" />
               </div>
               <div class="col-12 col-md-4">
                 <select id="heroSpecialtySelect" class="form-select">
@@ -53,13 +59,44 @@
           </form>
         </div>
 
-        <div class="col-lg-5 text-center">
-          <div class="hero-visual p-3 rounded-4">
+        <div class="col-lg-6 text-center">
+          <div class="hero-visual p-3 rounded-4 shadow-sm">
             <img
-              src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80"
-              alt="طبيبة متخصصة"
+              src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80"
+              alt="طبيب متخصص"
               class="img-fluid rounded-4"
             />
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-4" id="servicesSection">
+        <div class="col-6 col-lg-3">
+          <div class="feature-strip-card p-3 rounded-4 text-center h-100">
+            <div class="icon-box mx-auto mb-2"><i class="bi bi-person-badge"></i></div>
+            <h3 class="h6 fw-bold mb-1" data-i18n="feat1Title">أطباء خبراء</h3>
+            <p class="text-muted small mb-0" data-i18n="feat1Sub">كفاءة طبية عالية</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="feature-strip-card p-3 rounded-4 text-center h-100">
+            <div class="icon-box mx-auto mb-2"><i class="bi bi-calendar2-check"></i></div>
+            <h3 class="h6 fw-bold mb-1" data-i18n="feat2Title">حجز سهل وسريع</h3>
+            <p class="text-muted small mb-0" data-i18n="feat2Sub">في خطوات بسيطة</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="feature-strip-card p-3 rounded-4 text-center h-100">
+            <div class="icon-box mx-auto mb-2"><i class="bi bi-headset"></i></div>
+            <h3 class="h6 fw-bold mb-1" data-i18n="feat3Title">متابعة 24/7</h3>
+            <p class="text-muted small mb-0" data-i18n="feat3Sub">دعم مستمر للمرضى</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="feature-strip-card p-3 rounded-4 text-center h-100">
+            <div class="icon-box mx-auto mb-2"><i class="bi bi-shield-check"></i></div>
+            <h3 class="h6 fw-bold mb-1" data-i18n="feat4Title">رعاية موثوقة</h3>
+            <p class="text-muted small mb-0" data-i18n="feat4Sub">أفضل جودة صحية</p>
           </div>
         </div>
       </div>
@@ -68,12 +105,9 @@
 
   <section class="py-4 py-lg-5">
     <div class="container">
-      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-        <div>
-          <h2 class="h4 fw-bold mb-1" data-i18n="specialtiesTitle">اختر التخصص المناسب</h2>
-          <p class="text-muted small mb-0" data-i18n="specialtiesSub">تصفح الأطباء حسب التخصص الطبي</p>
-        </div>
-        <a href="pages/doctors.html" class="btn btn-outline-primary btn-sm rounded-pill px-3" data-i18n="viewAll">عرض الكل</a>
+      <div class="mb-4">
+        <h2 class="h4 fw-bold mb-1" data-i18n="specialtiesTitle">التخصصات الطبية</h2>
+        <p class="text-muted small mb-0" data-i18n="specialtiesSub">اختر التخصص المناسب لحالتك</p>
       </div>
       <div id="specialtiesGrid" class="row g-3"></div>
     </div>
@@ -81,83 +115,44 @@
 
   <section class="py-4 py-lg-5 section-alt">
     <div class="container">
-      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-        <div>
-          <h2 class="h4 fw-bold mb-1" data-i18n="featuredTitle">أطباء نوصي بهم</h2>
-          <p class="text-muted small mb-0" data-i18n="featuredSub">أطباء متاحون للحجز الفوري</p>
-        </div>
-        <a href="pages/doctors.html" class="btn btn-primary btn-sm rounded-pill px-3" data-i18n="allDoctors">جميع الأطباء</a>
+      <div class="text-center mb-4">
+        <h2 class="h4 fw-bold mb-1" data-i18n="featuredTitle">أطباؤنا المتميزون</h2>
+        <p class="text-muted small mb-0" data-i18n="featuredSub">تعرّف على فريقنا الطبي واحجز موعدك مباشرة</p>
       </div>
       <div id="featuredDoctorsGrid" class="row g-3 g-md-4"></div>
-    </div>
-  </section>
-
-  <section class="py-4 py-lg-5">
-    <div class="container">
-      <div class="text-center mb-4">
-        <h2 class="h4 fw-bold mb-1" data-i18n="servicesTitle">خدماتنا الطبية</h2>
-        <p class="text-muted small mb-0" data-i18n="servicesSub">خطوات واضحة وسريعة لحجز ومتابعة مواعيدك</p>
-      </div>
-      <div class="row g-3 g-md-4">
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="service-card p-3 p-md-4 rounded-4 h-100">
-            <div class="icon-box mb-3"><i class="bi bi-calendar2-check"></i></div>
-            <h3 class="h6 fw-bold" data-i18n="srv1Title">حجز فوري</h3>
-            <p class="text-muted small mb-0" data-i18n="srv1Desc">اختر الطبيب والخدمة والموعد المناسب بسهولة.</p>
-          </div>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="service-card p-3 p-md-4 rounded-4 h-100">
-            <div class="icon-box mb-3"><i class="bi bi-shield-check"></i></div>
-            <h3 class="h6 fw-bold" data-i18n="srv2Title">بيانات واضحة</h3>
-            <p class="text-muted small mb-0" data-i18n="srv2Desc">اطلع على التخصص والنبذة والخدمات وسعر الكشف.</p>
-          </div>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="service-card p-3 p-md-4 rounded-4 h-100">
-            <div class="icon-box mb-3"><i class="bi bi-heart-pulse"></i></div>
-            <h3 class="h6 fw-bold" data-i18n="srv3Title">متابعة المواعيد</h3>
-            <p class="text-muted small mb-0" data-i18n="srv3Desc">تابع مواعيدك القادمة وحالتها من مكان واحد.</p>
-          </div>
-        </div>
-        <div class="col-12 col-sm-6 col-lg-3">
-          <div class="service-card p-3 p-md-4 rounded-4 h-100">
-            <div class="icon-box mb-3"><i class="bi bi-cash-coin"></i></div>
-            <h3 class="h6 fw-bold" data-i18n="srv4Title">أسعار معلنة</h3>
-            <p class="text-muted small mb-0" data-i18n="srv4Desc">قارن الأسعار واختر الأنسب لك دون تعقيد.</p>
-          </div>
-        </div>
+      <div class="text-center mt-4">
+        <a href="pages/doctors.html" class="btn btn-outline-primary rounded-pill px-4 fw-semibold" data-i18n="allDoctors">عرض جميع الأطباء</a>
       </div>
     </div>
   </section>
 
-  <section class="py-4 py-lg-5 section-alt" id="reviewsSection">
+  <section class="py-4 py-lg-5" id="reviewsSection">
     <div class="container">
       <div class="text-center mb-4">
         <h2 class="h4 fw-bold mb-1" data-i18n="reviewsTitle">آراء مرضانا</h2>
         <p class="text-muted small mb-0" data-i18n="reviewsSub">تجارب حقيقية لمرضى استخدموا المنصة</p>
       </div>
 
-      <div id="reviewsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3200" data-bs-pause="hover">
-        <div class="carousel-inner" id="reviewsCarouselInner"></div>
-
-        <div class="d-flex justify-content-center gap-2 mt-4">
-          <button class="btn btn-outline-primary btn-sm rounded-circle" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev" aria-label="السابق">
-            <i class="bi bi-chevron-right"></i>
-          </button>
-          <button class="btn btn-outline-primary btn-sm rounded-circle" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next" aria-label="التالي">
-            <i class="bi bi-chevron-left"></i>
-          </button>
-        </div>
+      <div id="reviewsCarousel" class="carousel slide" data-bs-ride="false" data-bs-interval="7000">
+        <div id="reviewsCarouselInner" class="carousel-inner"></div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev" style="width: 36px;">
+          <span class="carousel-control-prev-icon bg-primary rounded-circle p-2" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next" style="width: 36px;">
+          <span class="carousel-control-next-icon bg-primary rounded-circle p-2" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
       </div>
     </div>
   </section>
 
-  <footer id="app-footer"></footer>
+  <footer id="footer-container"></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/seed-data.js"></script>
   <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/home.js"></script>
 </body>
