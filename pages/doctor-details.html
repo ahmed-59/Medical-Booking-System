@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 
@@ -26,13 +25,15 @@
         <div class="page-heading">
             <div>
                 <span class="page-eyebrow">MEDICAL PROFILE</span>
-                <h1>الملف الطبي للطبيب</h1>
-                <p>تعرف على الطبيب وتفاصيل خدماته ومواعيده المتاحة.</p>
+
+                <h1 data-i18n="profileDoctor"></h1>
+
+                <p data-i18n="knowDetailsDoctor"></p>
             </div>
 
             <a href="doctors.html" class="back-link">
                 <i class="bi bi-arrow-right"></i>
-                العودة للأطباء
+                <span data-i18n="returnToDoctor"></span>
             </a>
         </div>
 
@@ -46,13 +47,8 @@
 
                     <div class="card shadow-sm border-0 p-3 h-100">
 
-                        <img
-                            id="doctor-image"
-                            src=""
-                            class="img-fluid rounded mb-3"
-                           
-                            style="width: 100%; height: 300px; object-fit: contain;"
-                        >
+                        <img id="doctor-image" src="" class="img-fluid rounded mb-3"
+                            style="width: 100%; height: 300px; object-fit: contain;">
 
                         <h3 id="doctor-name" class="fw-bold mb-2"></h3>
 
@@ -76,7 +72,7 @@
 
                         <h4 class="fw-bold mb-3">
                             <i class="bi bi-person-lines-fill"></i>
-                            نبذة عن الطبيب
+                            <span data-i18n="doctorBio"></span>
                         </h4>
 
                         <p id="doctor-bio" class="text-secondary mb-0"></p>
@@ -87,7 +83,7 @@
 
                         <h4 class="fw-bold mb-3">
                             <i class="bi bi-clipboard2-pulse"></i>
-                            الخدمات المتاحة
+                            <span data-i18n="avaliableService"></span>
                         </h4>
 
                         <ul id="doctor-services" class="mb-0"></ul>
@@ -98,20 +94,16 @@
 
                         <h4 class="fw-bold mb-3">
                             <i class="bi bi-calendar-check"></i>
-                            المواعيد المتاحة
+                            <span data-i18n="avaliableTime"></span>
                         </h4>
 
                         <div id="doctor-schedule"></div>
 
                     </div>
 
-                    <a
-                        id="booking-link"
-                        href="#"
-                        class="btn btn-primary btn-lg mt-4 w-100"
-                    >
+                    <a id="booking-link" href="#" class="btn btn-primary btn-lg mt-4 w-100">
                         <i class="bi bi-calendar-plus"></i>
-                        احجز موعدك الآن
+                        <span data-i18n="bookSessionNow"></span>
                     </a>
 
                 </div>
@@ -125,8 +117,11 @@
     <div id="app-footer"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
     <script src="../js/seed-data.js"></script>
     <script src="../js/storage.js"></script>
+    <script src="../js/translations.js"></script>
+    <script src="../js/language.js"></script>
     <script src="../js/layout.js"></script>
     <script src="../js/doctor-details.js"></script>
 
