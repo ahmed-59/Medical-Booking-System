@@ -1,99 +1,108 @@
+// عضو 3 - تفاصيل الدكتور
+(function () {
+  const box = document.getElementById("details");
+  const id = new URLSearchParams(location.search).get("id");
+  const doc = DB.find("doctors", id);
 
-document.addEventListener("DOMContentLoaded", () => {
-    let doctorAlert = document.getElementById("doctor-alert");
-    let doctorContent = document.getElementById("doctor-content");
+  // دكتور غير موجود
+  if (!doc) {
+    box.innerHTML = `
+      <div class="empty-state text-center p-5 rounded-4">
+        <i class="bi bi-person-x fs-1 text-muted"></i>
+        <h1 class="h5 fw-bold mt-3">الدكتور غير موجود</h1>
+        <p class="text-muted small">الرابط غير صحيح أو تم حذف الدكتور.</p>
+        <a href="doctors.html" class="btn btn-primary">تصفح الدكاترة</a>
+      </div>`;
+    return;
+  }
 
-    let doctorId = new URLSearchParams(window.location.search).get("id");
+  document.title = doc.name + " | عيادتي";
+  const spec = DB.find("specialties", doc.specialtyId);
+  const services = Array.isArray(doc.services) ? doc.services : [];
 
-    let doctors = DB.all("doctors");
-    let specialties = DB.all("specialties");
-    let appointments = DB.all("appointments");
+  // المواعيد المتاحة: أيام قادمة فقط، من غير المحجوز أو اللي فات وقته
+  const today = new Date().toLocaleDateString("en-CA");
+  const nowTime = new Date().toTimeString().slice(0, 5);
+  const taken = DB.all("appointments").filter(a =>
+    a.doctorId === doc.id && ["pending", "confirmed"].includes(a.status));
 
-    let doctor = doctors.find(doc => doc.id === Number(doctorId));
-    if (!doctor) {
-        doctorContent.classList.add("d-none");
-        doctorAlert.className = "alert alert-danger";
-        doctorAlert.textContent = "عذراً، الطبيب غير موجود.";
-        return;
-    }
-    doctorContent.classList.remove("d-none");
-    let specialty = specialties.find(
-        item => item.id === doctor.specialtyId
-    );
-    let doctorName = document.getElementById("doctor-name");
-    let doctorSpecialist = document.getElementById("doctor-specialty");
-    let doctorPrice = document.getElementById("doctor-price");
-    let doctorBio = document.getElementById("doctor-bio");
-    let doctorImage = document.getElementById("doctor-image");
-    let servicesContainer = document.getElementById("doctor-services");
-    let scheduleContainer = document.getElementById("doctor-schedule");
+  const days = (doc.schedule || [])
+    .filter(d => d.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map(d => ({
+      date: d.date,
+      times: [...d.times].sort().filter(t =>
+        !(d.date === today && t <= nowTime) &&
+        !taken.some(a => a.date === d.date && a.time === t))
+    }))
+    .filter(d => d.times.length)
+    .slice(0, 5);
 
-    doctorName.textContent = doctor.name;
+  const dayLabel = date => new Date(date + "T00:00").toLocaleDateString("ar-EG",
+    { weekday: "long", day: "numeric", month: "long" });
 
-    doctorSpecialist.textContent = specialty ? specialty.name : "غير محدد";
+  const slotsHtml = days.length
+    ? days.map(d => `
+        <div class="day-row">
+          <div class="fw-semibold mb-2"><i class="bi bi-calendar3 ms-1 text-primary"></i>${escapeHtml(dayLabel(d.date))}</div>
+          <div class="d-flex flex-wrap gap-2">
+            ${d.times.map(t => `<span class="slot-chip">${escapeHtml(t)}</span>`).join("")}
+          </div>
+        </div>`).join("")
+    : `<p class="text-muted mb-0">لا توجد مواعيد متاحة حاليًا.</p>`;
 
+  // أطباء آخرون في نفس التخصص
+  const others = DB.all("doctors")
+    .filter(d => d.specialtyId === doc.specialtyId && d.id !== doc.id)
+    .slice(0, 3);
+  const othersHtml = others.length ? `
+    <div class="doctor-card rounded-4 p-3 p-md-4 mt-4">
+      <h2 class="h6 fw-bold mb-3">أطباء آخرون في نفس التخصص</h2>
+      ${others.map(o => `
+        <a class="other-doc d-flex align-items-center gap-3" href="doctor-details.html?id=${o.id}">
+          <img src="${doctorImage(o)}" alt="${escapeHtml(o.name)}" onerror="this.onerror=null;this.src=avatarSvg(this.alt)">
+          <div>
+            <div class="fw-semibold">${escapeHtml(o.name)}</div>
+            <small class="text-muted">${escapeHtml(o.price)} ج.م</small>
+          </div>
+        </a>`).join("")}
+    </div>` : "";
 
-    doctorPrice.textContent = doctor.price + " جنيه";
+  box.innerHTML = `
+    <div class="row g-4">
+      <div class="col-12 col-lg-8">
+        <div class="doctor-card rounded-4 p-3 p-md-4">
+          <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-4">
+            <img src="${doctorImage(doc)}" alt="${escapeHtml(doc.name)}" class="details-avatar"
+                 onerror="this.onerror=null;this.src=avatarSvg(this.alt)">
+            <div class="text-center text-sm-start flex-grow-1">
+              <h1 class="h4 fw-bold mb-2">${escapeHtml(doc.name)}</h1>
+              <span class="badge bg-primary-subtle text-primary mb-3">${escapeHtml(spec ? spec.name : "تخصص عام")}</span>
+              <p class="text-muted mb-0">${escapeHtml(doc.bio)}</p>
+            </div>
+          </div>
+          <hr>
+          <h2 class="h6 fw-bold mb-3">الخدمات</h2>
+          <div class="d-flex flex-wrap gap-2">
+            ${services.map(s => `<span class="service-badge">${escapeHtml(s)}</span>`).join("")}
+          </div>
+        </div>
 
+        <div class="doctor-card rounded-4 p-3 p-md-4 mt-4">
+          <h2 class="h6 fw-bold mb-3">أقرب المواعيد المتاحة</h2>
+          ${slotsHtml}
+        </div>
+      </div>
 
-    doctorBio.textContent = doctor.bio;
-
-    doctorImage.src = doctor.image ? doctor.image : "../images/default-doctor.jpg";
-
-
-
-
-
-    servicesContainer.innerHTML = "";
-
-    for (const service of doctor.services) {
-        let serviceItem = document.createElement("li");
-        serviceItem.textContent = service;
-        servicesContainer.appendChild(serviceItem);
-    }
-
-    scheduleContainer.innerHTML = "";
-
-    if (doctor.schedule.length === 0) {
-        scheduleContainer.textContent = "لا توجد مواعيد متاحة حالياً.";
-    } else {
-        for (const day of doctor.schedule) {
-            let availableTimes = [];
-
-            for (const time of day.times) {
-                let isBooked = appointments.some(appointment =>
-                    appointment.doctorId === doctor.id &&
-                    appointment.date === day.date &&
-                    appointment.time === time &&
-                    ["pending", "confirmed"].includes(appointment.status)
-                );
-
-                if (!isBooked) {
-                    availableTimes.push(time);
-                }
-            }
-
-            if (availableTimes.length > 0) {
-                let dayContainer = document.createElement("div");
-
-                let dateTitle = document.createElement("h6");
-                dateTitle.textContent = day.date;
-
-                let timesText = document.createElement("p");
-                timesText.textContent = availableTimes.join(" - ");
-
-                dayContainer.appendChild(dateTitle);
-                dayContainer.appendChild(timesText);
-
-                scheduleContainer.appendChild(dayContainer);
-            }
-        }
-
-        if (scheduleContainer.innerHTML === "") {
-            scheduleContainer.textContent = "لا توجد مواعيد متاحة حالياً.";
-        }
-    }
-
-    let bookingLink = document.getElementById("booking-link");
-    bookingLink.href = `booking.html?doctorId=${doctor.id}`;
-});
+      <div class="col-12 col-lg-4">
+        <div class="doctor-card rounded-4 p-3 p-md-4 text-center">
+          <small class="text-muted d-block">سعر الكشف</small>
+          <div class="price-tag fs-3 mb-3">${escapeHtml(doc.price)} ج.م</div>
+          <a href="booking.html?doctorId=${doc.id}" class="btn btn-primary w-100 fw-bold py-2">
+            <i class="bi bi-calendar2-check ms-1"></i> احجز موعد
+          </a>
+        </div>
+        ${othersHtml}
+      </div>
+    </div>`;
+})();
