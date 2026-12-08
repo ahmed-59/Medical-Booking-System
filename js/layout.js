@@ -3,7 +3,7 @@
   const r = document.body.dataset.root || "";
   const u = Auth.current();
 
-  // تنضيف الاسم (مستقلة، مش معتمدة على storage.js)
+  // تنضيف النصوص (مستقلة، مش معتمدة على storage.js)
   const clean = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // لينكات حسب دور المستخدم
@@ -24,6 +24,22 @@
   // الأدمن عنده "إدارة الدكاترة"، فمش محتاج رابط الدكاترة العام
   const showPublicDoctors = !(u && u.role === "admin");
 
+  // رسالة من Auth (مثلًا: الحجز متاح للمرضى فقط)
+  let flashHtml = "";
+  try {
+    const f = JSON.parse(sessionStorage.getItem("flash") || "null");
+    if (f) {
+      sessionStorage.removeItem("flash");
+      flashHtml = `
+      <div class="container mt-3">
+        <div class="alert alert-${clean(f.type || "warning")} alert-dismissible fade show mb-0" role="alert">
+          ${clean(f.msg)}
+          <button type="button" class="btn-close ms-0 me-auto" data-bs-dismiss="alert" aria-label="إغلاق"></button>
+        </div>
+      </div>`;
+    }
+  } catch (e) { }
+
   document.getElementById("app-nav").innerHTML = `
   <nav class="navbar navbar-expand-lg bg-body border-bottom sticky-top">
     <div class="container">
@@ -40,7 +56,7 @@
             : `<a class="btn btn-sm btn-brand" href="${r}pages/login.html">تسجيل الدخول</a>`}
       </div>
     </div>
-  </nav>`;
+  </nav>${flashHtml}`;
 
   document.getElementById("app-footer").innerHTML =
     `<footer class="border-top py-4 mt-5 text-center text-muted small">© 2026 عيادتي - مشروع تعليمي</footer>`;

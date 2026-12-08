@@ -15,8 +15,26 @@
 
 <body data-root="../">
     <div id="app-nav"></div>
+
     <main class="container py-5">
-        <h1 class="h4 mb-4">حجوزاتي</h1>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <h1 class="h4 mb-0">حجوزاتي</h1>
+            <a href="booking.html" class="btn btn-brand btn-sm"><i class="bi bi-plus-lg ms-1"></i> حجز جديد</a>
+        </div>
+
+        <ul class="nav nav-pills mb-4" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link active" id="tabUpcoming" data-tab="upcoming" role="tab" aria-selected="true">
+                    القادمة <span class="badge text-bg-light ms-1" id="countUpcoming">0</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link" id="tabPast" data-tab="past" role="tab" aria-selected="false">
+                    السابقة <span class="badge text-bg-light ms-1" id="countPast">0</span>
+                </button>
+            </li>
+        </ul>
+
         <div id="list"></div>
     </main>
 
@@ -37,9 +55,9 @@
         </div>
     </div>
 
-    <!-- رسالة النجاح -->
+    <!-- رسالة النتيجة -->
     <div class="toast-container position-fixed bottom-0 start-0 p-3">
-        <div id="appToast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
+        <div id="appToast" class="toast align-items-center border-0" role="status" aria-live="polite" aria-atomic="true">
             <div class="d-flex">
                 <div class="toast-body" id="toastBody"></div>
                 <button type="button" class="btn-close btn-close-white ms-2 m-auto" data-bs-dismiss="toast" aria-label="إغلاق"></button>

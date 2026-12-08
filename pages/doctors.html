@@ -9,9 +9,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/main.css" />
   <link rel="stylesheet" href="../css/doctors.css" />
+  <script src="../js/theme.js"></script>
 </head>
 <body data-root="../">
-  <header id="navbar-container"></header>
+  <header id="app-nav"></header>
 
   <section class="page-banner py-4">
     <div class="container text-center">
@@ -21,15 +22,15 @@
       <div class="top-filter-bar p-3 rounded-4 shadow-sm text-start">
         <div class="row g-2 align-items-center">
           <div class="col-12 col-md-4">
-            <input type="text" id="searchNameInput" class="form-control" placeholder="ابحث باسم الطبيب..." />
+            <input type="text" id="searchNameInput" class="form-control" placeholder="ابحث باسم الطبيب..." aria-label="اسم الطبيب" />
           </div>
           <div class="col-12 col-md-3">
-            <select id="specialtyFilterSelect" class="form-select">
+            <select id="specialtyFilterSelect" class="form-select" aria-label="التخصص">
               <option value="">كل التخصصات</option>
             </select>
           </div>
           <div class="col-12 col-md-3">
-            <select id="sortSelect" class="form-select">
+            <select id="sortSelect" class="form-select" aria-label="الترتيب">
               <option value="default">الترتيب: الافتراضي</option>
               <option value="price-asc">السعر: من الأقل للأعلى</option>
               <option value="price-desc">السعر: من الأعلى للأقل</option>
@@ -37,9 +38,7 @@
             </select>
           </div>
           <div class="col-12 col-md-2 d-grid">
-            <button type="button" id="resetFiltersBtn" class="btn btn-outline-primary fw-semibold">
-              إعادة ضبط
-            </button>
+            <button type="button" id="resetFiltersBtn" class="btn btn-outline-primary fw-semibold">إعادة ضبط</button>
           </div>
           <div class="col-12 pt-2">
             <div class="d-flex align-items-center gap-3">
@@ -69,12 +68,11 @@
     </div>
   </main>
 
-  <footer id="footer-container"></footer>
+  <footer id="app-footer"></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/seed-data.js"></script>
   <script src="../js/storage.js"></script>
-  <script src="../js/theme.js"></script>
   <script src="../js/layout.js"></script>
   <script src="../js/doctors.js"></script>
 </body>

@@ -1,5 +1,21 @@
-/* my-appointments */
 /* حجوزاتي */
-.table th { white-space: nowrap; }
-.table td .btn { white-space: nowrap; }
+.appt-table thead th {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+    white-space: nowrap;
+    background: var(--bs-tertiary-bg);
+}
+
 .badge { font-weight: 600; }
+
+.nav-pills .nav-link { color: var(--bs-body-color); }
+.nav-pills .nav-link.active { background-color: var(--brand); color: #fff; }
+
+/* شريط ملوّن على جانب الكارت حسب الحالة */
+.appt-card { border-inline-start: 4px solid var(--bs-border-color); }
+.appt-card[data-status="pending"] { border-inline-start-color: var(--bs-warning); }
+.appt-card[data-status="confirmed"] { border-inline-start-color: var(--bs-success); }
+.appt-card[data-status="cancelled"] { border-inline-start-color: var(--bs-secondary); }
+.appt-card[data-status="completed"] { border-inline-start-color: var(--bs-primary); }
+.appt-card[data-status="expired"] { border-inline-start-color: var(--bs-danger); }
