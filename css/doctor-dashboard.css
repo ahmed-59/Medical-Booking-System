@@ -1,1 +1,84 @@
-/* عضو 4 */
+.dashboard-panel {
+    border: 1px solid var(--bs-border-color);
+    box-shadow: 0 .125rem .5rem rgba(0, 0, 0, .04);
+}
+
+.dashboard-panel .card-header {
+    padding: .85rem 1rem;
+}
+
+.dashboard-panel thead th {
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-secondary-color);
+    font-size: .85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dashboard-appointment {
+    padding: 1rem;
+}
+
+.dashboard-appointment + .dashboard-appointment {
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.dashboard-appointment[data-status="pending"] {
+    border-inline-start: 3px solid var(--bs-warning);
+}
+
+.dashboard-appointment[data-status="confirmed"] {
+    border-inline-start: 3px solid var(--bs-success);
+}
+
+.dashboard-appointment[data-status="cancelled"] {
+    border-inline-start: 3px solid var(--bs-secondary);
+}
+
+.dashboard-appointment[data-status="completed"] {
+    border-inline-start: 3px solid var(--bs-primary);
+}
+
+.patient-search {
+    max-width: 24rem;
+}
+
+.empty-state {
+    padding: 1.5rem 1rem;
+    text-align: center;
+}
+
+.schedule-day {
+    padding: 1rem;
+}
+
+.schedule-day + .schedule-day {
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.schedule-slot {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin: .25rem;
+    padding: .35rem .5rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: .6rem;
+    font-size: .875rem;
+}
+
+.schedule-slot.is-booked {
+    border-color: var(--bs-success-border-subtle);
+    background: var(--bs-success-bg-subtle);
+}
+
+@media (max-width: 575.98px) {
+    .patient-search {
+        max-width: none;
+        width: 100%;
+    }
+
+    .dashboard-appointment .appointment-actions {
+        width: 100%;
+    }
+}
