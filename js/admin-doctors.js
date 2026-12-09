@@ -40,14 +40,14 @@ function renderDoctorsTable(searchText) {
     const tbody = document.getElementById("doctors-table-body");
     tbody.innerHTML = "";
 
-    const keyword = searchText ? searchText.trim().toLowerCase() : "";
+    const keyword = searchText ? normalizeArabic(searchText) : "";
     let displayedCount = 0;
 
     for (let i = 0; i < doctors.length; i++) {
         const doc = doctors[i];
 
         // فلترة بالبحث إذا وجد
-        if (keyword !== "" && doc.name.toLowerCase().indexOf(keyword) === -1) {
+        if (keyword !== "" && normalizeArabic(doc.name).indexOf(keyword) === -1) {
             continue;
         }
 
@@ -183,4 +183,15 @@ function deleteDoctor(id) {
         DB.remove("doctors", id);
         renderDoctorsTable(document.getElementById("search-doctor-input").value);
     }
+}
+
+
+// توحيد الحروف العربية لتسهيل البحث (تجاهل الهمزات والتاء المربوطة)
+function normalizeArabic(text) {
+    return text
+        .trim()
+        .toLowerCase()
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي");
 }
