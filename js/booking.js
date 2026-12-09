@@ -255,7 +255,9 @@ bookingForm.onsubmit = function (e) {
     if (patientName.length < 3) {
         setInvalid(patientNameInput, "اكتب الاسم بشكل صحيح");
     }
-
+  else if (!/^[\u0600-\u06FFa-zA-Z\s]+$/.test(patientName)){
+    setInvalid(patientNameInput, "يرجي ادخال اسم صحيح") ;
+   }
     if (!patientPhone) {
         setInvalid(patientPhoneInput, "اكتب رقم الهاتف");
     } else if (!/^01[0125][0-9]{8}$/.test(patientPhone)) {
