@@ -31,7 +31,7 @@
                   aria-label="إظهار كلمة المرور" aria-pressed="false">
             <i class="bi bi-eye"></i>
           </button>
-          <div class="invalid-feedback">6 حروف على الأقل</div>
+          <div class="invalid-feedback">اكتب كلمة المرور</div>
         </div>
       </div>
 
@@ -56,8 +56,37 @@
     // المستخدم المسجل مالوش لازمة في صفحة الدخول
     Auth.redirectIfLoggedIn();
 
-    // إظهار / إخفاء كلمة المرور
+    /* ---------- Regular Expressions ---------- */
+    const RE = {
+      email: /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/,
+      password: /^\S{6,}$/   // في الدخول بنتأكد من الشكل بس، والقواعد الكاملة في التسجيل
+    };
+
+    const emailEl = document.getElementById("email");
     const pwInput = document.getElementById("pw");
+    const errEl = document.getElementById("err");
+
+    // بيعرض الخطأ على الحقل (أو يشيله) ويرجع true لو سليم
+    function show(el, msg) {
+      const fb = el.closest(".mb-3").querySelector(".invalid-feedback");
+      el.classList.toggle("is-invalid", !!msg);
+      if (msg) fb.textContent = msg;
+      return !msg;
+    }
+    const checkEmail = () => {
+      const v = emailEl.value.trim();
+      return show(emailEl, !v ? "اكتب البريد الإلكتروني" : !RE.email.test(v) ? "اكتب بريد إلكتروني صحيح، مثال: name@example.com" : "");
+    };
+    const checkPw = () => {
+      const v = pwInput.value;
+      return show(pwInput, !v ? "اكتب كلمة المرور" : !RE.password.test(v) ? "كلمة المرور 6 حروف على الأقل وبدون مسافات" : "");
+    };
+
+    // تحقق لحظي بعد أول خطأ
+    emailEl.addEventListener("input", () => { errEl.textContent = ""; if (emailEl.classList.contains("is-invalid")) checkEmail(); });
+    pwInput.addEventListener("input", () => { errEl.textContent = ""; if (pwInput.classList.contains("is-invalid")) checkPw(); });
+
+    // إظهار / إخفاء كلمة المرور
     const toggleBtn = document.getElementById("togglePw");
     toggleBtn.onclick = () => {
       const show = pwInput.type === "password";
@@ -70,14 +99,17 @@
     // تسجيل الدخول
     document.getElementById("f").onsubmit = e => {
       e.preventDefault();
-      const f = e.target;
-      if (!f.checkValidity()) { f.classList.add("was-validated"); return; }
-      const u = Auth.login(
-        document.getElementById("email").value,
-        pwInput.value,
-        document.getElementById("remember").checked
-      );
-      if (!u) { document.getElementById("err").textContent = "البريد أو كلمة المرور غير صحيحة"; return; }
+      errEl.textContent = "";
+
+      const okEmail = checkEmail();
+      const okPw = checkPw();
+      if (!okEmail || !okPw) {
+        (okEmail ? pwInput : emailEl).focus();
+        return;
+      }
+
+      const u = Auth.login(emailEl.value, pwInput.value, document.getElementById("remember").checked);
+      if (!u) { errEl.textContent = "البريد أو كلمة المرور غير صحيحة"; return; }
       // لو كان رايح لصفحة معينة ودوره يسمح بيها يرجع لها، وإلا لصفحته
       location.href = Auth.landing();
     };

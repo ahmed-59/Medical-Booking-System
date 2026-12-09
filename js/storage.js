@@ -4,7 +4,6 @@ const DB = {
     Object.keys(SEED).forEach(k => {
       if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify(SEED[k]));
     });
-    // لما نسخة البيانات تتغير: حدّث الدكاترة والتخصصات بس (الحجوزات والحسابات تفضل زي ما هي)
     if (localStorage.getItem("seedVersion") !== String(SEED_VERSION)) {
       ["specialties", "doctors"].forEach(k => localStorage.setItem(k, JSON.stringify(SEED[k])));
       localStorage.setItem("seedVersion", String(SEED_VERSION));
@@ -28,25 +27,26 @@ const DB = {
   },
   reset() {
     Object.keys(SEED).forEach(k => localStorage.removeItem(k));
-    localStorage.removeItem("session");   // الجلسة القديمة ما تفضلش بعد إعادة الضبط
+    localStorage.removeItem("session");   
     sessionStorage.removeItem("session");
     localStorage.removeItem("seedVersion");
     this.init();
   }
 };
 
-/* ============ المصادقة والأدوار (مكان واحد لكل قواعد الدخول) ============ */
-const SESSION_DAYS = 14; // مدة "تذكرني"
+const SESSION_DAYS = 14; 
 
 const Auth = {
-  _root() { return document.body.dataset.root || ""; },
+  _root() {
+     return document.body.dataset.root || ""; 
+    },
 
-  // قراءة الجلسة: المؤقتة (sessionStorage) ليها أولوية، وبعدها الدايمة (localStorage)
-  // لو مدة "تذكرني" خلصت الجلسة بتتمسح
   _readSession() {
     for (const store of [sessionStorage, localStorage]) {
       let s = null;
-      try { s = JSON.parse(store.getItem("session") || "null"); } catch (e) { }
+      try { 
+        s = JSON.parse(store.getItem("session") || "null");
+      } catch (e) { }
       if (!s || s.id == null) continue;
       if (s.exp && Date.now() > s.exp) { store.removeItem("session"); continue; }
       return s;
